@@ -5,6 +5,4 @@ All hardware objects must have the following methods:
 - `close`
 - `get_position`
 - `set_position`
-
-In addition all hardware objects must own the following objects:
-- `busy` (boolean)
+- `is_busy`
