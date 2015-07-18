@@ -1,8 +1,29 @@
-The `Hardware` class is the shared type of all instruments addressed by `PyCMDS`. It's found in `project.classes.Hardware`.
+The `Hardware` class is the shared type of all instruments addressed by `PyCMDS`. It's found in `project.classes.Hardware`. 
 
 __Overview__
 
-`Hardware` objects contain an instrument and expose that instrument's properties to the rest of `PyCMDS`. 
+`Hardware` objects contain an instrument and expose that instrument's properties to the rest of `PyCMDS`.
+
+__`Hardware` Usage in `PyCMDS`__
+
+_Creation_
+
+To initialize a `Hardware` object, you need the following things:
+- `control_class`. The instrument-specific class of your hardware.
+- `control_arguments`. List passed to your instrument-specific class upon `control.initialize` call.
+- `kwarg: address_class`. Default `Address`. Allows you to subclass `project.classes.Address` to make your own hardware-type address class (recommended).
+- `kwarg: name`. Default empty string. String - instrument name.  
+- `kwarg: initialize_hardware`. Default `True`. Toggles whether `control.initialize(control_arguments)` is called during `Hardware` object creation. If you set this `False` you must manually enqueue `initialize` later on.
+
+_Position_
+
+call `hardware.set_position()` and `hardware.get_position()`
+
+_Busy_
+
+`hardware.wait_until_still`
+
+__The `Address` Object__
 
 __Instrument-Specific Code__
 
@@ -10,14 +31,22 @@ Hardware-specific code should be written inside hardware objects. Hardware will 
 
 All hardware objects must have the following methods:
 - `__init__`
-- `close`
+- `initialize`
 - `get_position`
 - `set_position`
 - `is_busy`
+- `close`
 
-__The Address Object__
+They must also have the following properties:
+- string `native_units`
+- `PyCMDS_Object.Number` object `current_position`
+- list `exposed`
+- `QtCore.QObject` object `gui`
 
-__Communicating with Hardware__
+
+
+
+
 
 
 
