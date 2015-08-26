@@ -12,7 +12,6 @@ PyCMDS takes advantage of modern multi-core processors by simultaneously using m
 
 project.classes.py contains a Mutex class in the hardware section. Any python object can be made a Mutex object by wrapping it in the Mutex class. The convention in PyCMDS is as follows:
     import project.class as pc
-    
     my_object = pc.Mutex(chicken_and_foo)
     my_object.write(peas_and_foo)
     copy_of_foo = my_object.read()
