@@ -16,7 +16,7 @@ project.classes.py contains a Mutex class in the hardware section. Any python ob
     my_object = pc.Mutex(chicken_and_foo)
     my_object.write(peas_and_foo)
     copy_of_foo = my_object.read()
-Initialization of the Mutex object is optional. If no value is given, the value will be set as **None**.
+Initialization of the Mutex object is optional. If no value is given, the value will be set as `None`.
 
 ## Make Your Own Sandwich
 
@@ -24,4 +24,4 @@ Seriously. Stop eating mine.
 
 ## Set Up New Hardware
 
-This is currently beyond my knowledge. This will be updated in the future.
+This is currently beyond my knowledge. This will be updated in the future. It should include an ordered list of steps. More details can be found in [[Hardware|Hardware]]
