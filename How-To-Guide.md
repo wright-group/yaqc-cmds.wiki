@@ -11,6 +11,7 @@ This section will include information on the requirements of Modules. Typically,
 PyCMDS takes advantage of modern multi-core processors by simultaneously using multiple processing threads. However, this can create problems for reading and writing shared variables between the threads, necessitating the creation of thread-safe objects. All objects that can be read or written by different hardware or that interact between .... I'm not sure really. Blaise needs to check this to give good examples.
 
 project.classes.py contains a Mutex class in the hardware section. Any python object can be made a Mutex object by wrapping it in the Mutex class. The convention in PyCMDS is as follows:
+
     import project.class as pc
     my_object = pc.Mutex(chicken_and_foo)
     my_object.write(peas_and_foo)
