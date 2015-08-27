@@ -27,7 +27,11 @@ PyCMDS_Object is a class for designing thread-safe objects for building a GUI. T
 + Combo: The object for a drop-down menu. Initialized with a list: `Combo(allowed_values)`  
 
 ## Hardware
-The hardware object classes have been created to support the Hardware class (Clear as mud?). Since the Hardware class uses the other classes, there is no real need to use these elsewhere in the program to create stand-alone classes. Contains the following routines:
+The hardware object classes have been created to support the Hardware class (Clear as mud?). Since the Hardware class uses the other classes, there is no real need to use these elsewhere in the program to create stand-alone classes.
+
+See [[Hardware]] for more information.
+
+Contains the following routines:
 - `close()`: Closes the hardware and quits the thread.
 - `get_position()`: Returns the value of the current_position property **Blaise** how is this updated by the hardware?
 - `is_valid(destination, input_units=None)`: Checks to see if destination is a valid destination.
