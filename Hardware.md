@@ -1,4 +1,6 @@
-The `Hardware` class is the shared type of all instruments addressed by `PyCMDS`. It's found in `project.classes.Hardware`. 
+The `Hardware` class is the shared type of all instruments addressed by `PyCMDS`. This **DOES NOT** include data acquisition devices such as [[DAQ cards|DAQ]], array detectors, or cameras, or choppers.  It's found in `project.classes.Hardware`.
+
+Current types of hardware include [[OPA]], [[Delay]], [[Monochromators]], and [[ND]].
 
 __Overview__
 
