@@ -2,13 +2,13 @@ The `Hardware` class is the shared type of all instruments addressed by `PyCMDS`
 
 Current types of hardware include [[OPA]], [[Delay]], [[Monochromators]], and [[ND]].
 
-__Overview__
+## Overview
 
 `Hardware` objects contain an instrument and expose that instrument's properties to the rest of `PyCMDS`.
 
-__`Hardware` Usage in `PyCMDS`__
+## `Hardware` Usage in `PyCMDS`
 
-_Creation_
+### Creation
 
 To initialize a `Hardware` object, you need the following things:
 - `control_class`. The instrument-specific class of your hardware.
@@ -17,17 +17,17 @@ To initialize a `Hardware` object, you need the following things:
 - `kwarg: name`. Default empty string. String - instrument name.  
 - `kwarg: initialize_hardware`. Default `True`. Toggles whether `control.initialize(control_arguments)` is called during `Hardware` object creation. If you set this `False` you must manually enqueue `initialize` later on.
 
-_Position_
+### Position
 
 call `hardware.set_position()` and `hardware.get_position()`
 
-_Busy_
+### Busy
 
 `hardware.wait_until_still`
 
-__The `Address` Object__
+## The `Address` Object
 
-__Instrument-Specific Code__
+## Instrument-Specific Code
 
 Hardware-specific code should be written inside hardware objects. Hardware will be controlled by its type-specific shared code. The shared codebase will handle all initialization, closing, threading and addressing to the rest of `PyCMDS`.
 
