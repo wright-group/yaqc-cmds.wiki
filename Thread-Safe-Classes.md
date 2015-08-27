@@ -18,6 +18,14 @@ PyCMDS_Object is a class for designing thread-safe objects for building a GUI. T
 `set_disabled(disabled)`: If the object has a widget, disables it. Also sets self.disabled to bool(disabled).
 `set_tool_tip`(tool_tip)`: Sets the widget's tooltip to tool_tip.
 
-### Bool
+### Subclasses: Bool, String, Filepath, Number, NumberLimits, Combo
+*Bool: A simple boolean.  
+*String: A simple string.  
+*FilePath: A string used as a file path. Has a 'give_button' routine. **Blaise**  
+*Number: A number with units. Uses  Has several different routines to handle unit conversions, passing the unit options to a Combo object, etc. **Blaise**, what are `associate` and `_set_limits()`?
+*NumberLimits: The limits on a Number object. Units cannot change. Not appropriate for a GUI object, only for back-end use.  
+*Combo: The object for a drop-down menu. Initialized with a list: `Combo(allowed_values)`  
 
 ## Hardware Objects
+*Busy: A boolean used to indicate of a piece of hardware is not ready to accept a new command/is currently moving.
+*Address: Used to store the method of addressing the hardware. Initialized by Address(*hardware_obj*, *enqueued_obj*, *busy_obj*, name, *ctrl_class*). Special class objects are indicated by the *italics*
