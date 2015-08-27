@@ -11,21 +11,35 @@ The GUI objects are all based on the PyCMDS_Object class. These classes all have
 
 ### PyCMDS_Object
 PyCMDS_Object is a class for designing thread-safe objects for building a GUI. This object should only be used to create new GUI-compatible thread-safe objects. It contains the following default commands:  
-`read()`: Returns the value of the object  
-`write(foo)`: Writes `foo` as the value of the object
-`get_saved()`: If there is an ini file, writes the value recorded in the ini file to the object and returns it.
-`save()`: If there is an ini file, Write the current value to the ini file.
-`set_disabled(disabled)`: If the object has a widget, disables it. Also sets self.disabled to bool(disabled).
-`set_tool_tip`(tool_tip)`: Sets the widget's tooltip to tool_tip.
+- `read()`: Returns the value of the object  
+- `write(foo)`: Writes `foo` as the value of the object
+- `get_saved()`: If there is an ini file, writes the value recorded in the ini file to the object and returns it.
+- `save()`: If there is an ini file, Write the current value to the ini file.
+- `set_disabled(disabled)`: If the object has a widget, disables it. Also sets self.disabled to bool(disabled).
+- `set_tool_tip`(tool_tip)`: Sets the widget's tooltip to tool_tip.
 
 ### Subclasses: Bool, String, Filepath, Number, NumberLimits, Combo
-*Bool: A simple boolean.  
-*String: A simple string.  
-*FilePath: A string used as a file path. Has a 'give_button' routine. **Blaise**  
-*Number: A number with units. Uses  Has several different routines to handle unit conversions, passing the unit options to a Combo object, etc. **Blaise**, what are `associate` and `_set_limits()`?
-*NumberLimits: The limits on a Number object. Units cannot change. Not appropriate for a GUI object, only for back-end use.  
-*Combo: The object for a drop-down menu. Initialized with a list: `Combo(allowed_values)`  
++ Bool: A simple boolean.
++ String: A simple string.
++ FilePath: A string used as a file path. Has a 'give_button' routine. **Blaise**
++ Number: A number with units. Uses  Has several different routines to handle unit conversions, passing the unit options to a Combo object, etc. **Blaise**, what are `associate` and `_set_limits()`?
++ NumberLimits: The limits on a Number object. Units cannot change. Not appropriate for a GUI object, only for back-end use.
++ Combo: The object for a drop-down menu. Initialized with a list: `Combo(allowed_values)`  
 
-## Hardware Objects
-*Busy: A boolean used to indicate of a piece of hardware is not ready to accept a new command/is currently moving.
-*Address: Used to store the method of addressing the hardware. Initialized by Address(*hardware_obj*, *enqueued_obj*, *busy_obj*, name, *ctrl_class*). Special class objects are indicated by the *italics*
+## Hardware
+The hardware object classes have been created to support the Hardware class (Clear as mud?). Since the Hardware class uses the other classes, there is no real need to use these elsewhere in the program to create stand-alone classes. Contains the following routines:
+- `close()`: Closes the hardware and quits the thread.
+- `get_position()`: Returns the value of the current_position property **Blaise** how is this updated by the hardware?
+- `is_valid(destination, input_units=None)`: Checks to see if destination is a valid destination.
+- `poll()`: Adds the 'poll' string to the q, which **Blaise** then tells the hardware to get_position()?
+- `set_position(destination,input_units=None)`: still under construction, but does what you would expect.
+- `update()`: Blaise
+- `wait_until_still()`: Waits for the hardware's busy property to be set to `False`.
+
+
+### Hardware Object Classes
+This class creates a Hardware object for a piece of hardware. It gets the information from the hardware-specific code and integrates it into the rest of the program. It is possible that the current Address object would be insufficient for some future piece of hardware. If that becomes the case, a different hardware specific Address class can be created and used as an argument when initializing Hardware.
+* Busy: A boolean used to indicate of a piece of hardware is not ready to accept a new command/is currently moving.
+* Address: Used to store the method of addressing the hardware. Initialized by Address(*hardware_obj*, *enqueued_obj*, *busy_obj*, name, *ctrl_class*). Special class objects are indicated by the *italics*. This object is typically used to create named classes for particular hardware (e.g. Delay(pc.Address) from delays.py).
+* Enqueued: Holds a list of enqueued items.
+* Q: **Blaise**
