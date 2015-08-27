@@ -7,15 +7,17 @@ The Mutex class is a basic thread-safe class and is used when none of the other 
 Value is basically identical to Mutex except it does not have the `wait_for_update()` routine. Otherwise, it functions identically.
 
 ## GUI Objects
-
-
-
+The GUI objects are all based on the PyCMDS_Object class. These classes all have their own `give_control(widget)` routine. This routine activates the widget and the interaction between the widget and the variable. More could be said here, but I don't really understand the details.
 
 ### PyCMDS_Object
-PyCMDS_Object is a class for designing thread-safe objects for building a GUI. It contains the following default commands:  
-`read()` returns the value of the object  
-`write(foo)` writes `foo` as the value of the object
-`get_saved()` writes the value recorded in the ini file (if there is one) to the object
-`save()` 
+PyCMDS_Object is a class for designing thread-safe objects for building a GUI. This object should only be used to create new GUI-compatible thread-safe objects. It contains the following default commands:  
+`read()`: Returns the value of the object  
+`write(foo)`: Writes `foo` as the value of the object
+`get_saved()`: If there is an ini file, writes the value recorded in the ini file to the object and returns it.
+`save()`: If there is an ini file, Write the current value to the ini file.
+`set_disabled(disabled)`: If the object has a widget, disables it. Also sets self.disabled to bool(disabled).
+`set_tool_tip`(tool_tip)`: Sets the widget's tooltip to tool_tip.
+
+### Bool
 
 ## Hardware Objects
