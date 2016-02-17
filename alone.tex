@@ -1,0 +1,24 @@
+\documentclass[11pt]{article}
+\setlength\parindent{0pt}
+\setlength{\parskip}{1em}
+\usepackage{amssymb, amsmath, graphics, epsfig, graphicx, epstopdf}
+\usepackage{xpatch}
+\usepackage[letterpaper, portrait, margin=1in]{geometry}
+\usepackage[colorlinks=true, linkcolor=blue]{hyperref}
+\usepackage{color}
+\usepackage{minted}
+\renewcommand{\thesection}{\arabic{section}}
+\definecolor{to add}{RGB}{0, 0, 255}
+\definecolor{check this}{RGB}{255, 0 ,0}
+\definecolor{cite}{RGB}{255, 0, 255}
+\begin{document}
+\renewcommand{\theFancyVerbLine}{
+	\sffamily\textcolor[rgb]{0.5,0.5,0.5}{\scriptsize\arabic{FancyVerbLine}}}
+% title and such
+\begin{flushleft}
+{\Huge \textbf{PyCMDS documentation}}
+\end{flushleft}
+% table of contents, content itself
+{\let\newpage\relax\tableofcontents}
+\include{content}
+\end{document}
